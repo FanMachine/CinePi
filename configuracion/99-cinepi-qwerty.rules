@@ -1,0 +1,2 @@
+# Solo el teclado del XING WEI. No altera lector, ratón, audio ni encendido.
+ACTION=="add|change", SUBSYSTEM=="input", KERNEL=="event[0-9]*", ENV{ID_VENDOR_ID}=="1915", ENV{ID_MODEL_ID}=="1025", ENV{ID_USB_INTERFACE_NUM}=="02", RUN+="/usr/bin/python3 -I -B /opt/cinepi/filtro-qwerty.py %k aplicar"

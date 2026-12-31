@@ -1,0 +1,16 @@
+[Unit]
+Description=Permitir acceso de lectura del reproductor al directorio de videos verificado
+ConditionPathExists=/home/videoteca/biblioteca-01/CONTROL
+
+[Service]
+Type=oneshot
+User=videoteca
+NoNewPrivileges=yes
+PrivateNetwork=yes
+ProtectSystem=strict
+ReadWritePaths=/home/videoteca/biblioteca-01/videos
+WorkingDirectory=/home/videoteca/biblioteca-01
+TimeoutStartSec=infinity
+ExecStart=/usr/bin/sha256sum -c CONTROL
+ExecStart=/bin/sh -ec 'if [ "$(stat -c %%a videos)" = 700 ]; then chmod g+x videos; fi'
+RemainAfterExit=yes

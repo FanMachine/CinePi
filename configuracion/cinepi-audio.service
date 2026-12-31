@@ -1,0 +1,22 @@
+[Unit]
+Description=Audio HDMI continuo para CinePi
+PartOf=cinepi.service
+Before=cinepi.service
+
+[Service]
+Type=simple
+User=cinepi
+SupplementaryGroups=audio
+RuntimeDirectory=cinepi-audio
+RuntimeDirectoryMode=0700
+Environment=HOME=/run/cinepi-audio
+Environment=XDG_RUNTIME_DIR=/run/cinepi-audio
+PrivateNetwork=yes
+PrivateTmp=yes
+ProtectSystem=strict
+ProtectHome=yes
+NoNewPrivileges=yes
+ExecStart=/opt/cinepi-audio/audio.sh
+ExecStartPost=/bin/sh -c 'for i in $(seq 1 80); do test -S /run/cinepi-audio/sonido/native && exit 0; sleep 0.05; done; exit 1'
+Restart=on-failure
+RestartSec=2

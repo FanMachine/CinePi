@@ -1,0 +1,2 @@
+# No interpretar el mando de CinePi como interruptor del sistema.
+ACTION!="remove", SUBSYSTEM=="input", KERNEL=="event*", ATTRS{idVendor}=="1915", ATTRS{idProduct}=="1025", TAG-="power-switch"

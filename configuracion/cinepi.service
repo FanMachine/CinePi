@@ -1,0 +1,30 @@
+[Unit]
+Description=Videoteca infantil local
+ConditionPathExists=/home/videoteca/biblioteca-01/CONTROL
+Requires=cinepi-acceso.service
+After=cinepi-acceso.service systemd-user-sessions.service
+After=getty@tty1.service
+StartLimitIntervalSec=0
+
+[Service]
+User=cinepi
+SupplementaryGroups=input video render audio videoteca
+RuntimeDirectory=cinepi
+WorkingDirectory=/opt/cinepi
+Environment=HOME=/run/cinepi
+Environment=XDG_RUNTIME_DIR=/run/cinepi
+PrivateNetwork=yes
+ProtectHome=tmpfs
+BindReadOnlyPaths=/home/videoteca/biblioteca-01:/run/cinepi/media
+ProtectSystem=strict
+NoNewPrivileges=yes
+PrivateTmp=yes
+ReadWritePaths=/dev/shm
+ExecStartPre=+/bin/sh -c 'TERM=linux setterm --cursor off --clear all </dev/tty1 >/dev/tty1'
+ExecStart=/usr/bin/python3 -Bu /opt/cinepi/equipo.py
+Restart=always
+RestartSec=3
+TimeoutStopSec=6
+
+[Install]
+WantedBy=multi-user.target
